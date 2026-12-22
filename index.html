@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Video AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Anton&family=Bangers&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">▶</div>
+        <div>
+          <strong>Studio Video AI</strong>
+          <small>Buat, edit, posting</small>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="tab" data-panel="studio"><span class="ico">🎬</span><span>Studio Produksi</span></button>
+        <button class="tab" data-panel="styles"><span class="ico">🎨</span><span>Galeri Gaya</span></button>
+        <button class="tab" data-panel="templates"><span class="ico">⚡</span><span>Template</span></button>
+        <button class="tab active" data-panel="anim"><span class="ico">✨</span><span>Animasi AI</span></button>
+        <button class="tab" data-panel="ugc"><span class="ico">🎥</span><span>UGC AI</span></button>
+        <button class="tab" data-panel="edit"><span class="ico">✂️</span><span>Editor Klip</span></button>
+        <button class="tab" data-panel="settings"><span class="ico">⚙️</span><span>Pengaturan</span></button>
+      </nav>
+
+      <div class="side-card">
+        <p><strong>Tips</strong></p>
+        <p>Prompt yang detail (subjek, aksi, suasana, kamera) menghasilkan video yang jauh lebih bagus.</p>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="content">
+      <!-- STUDIO -->
+      <section id="studio" class="panel" hidden>
+        <header class="panel-head">
+          <span class="eyebrow">Dari naskah jadi video siap upload</span>
+          <h1>Studio produksi</h1>
+          <p>Satu gaya, satu karakter, satu produk untuk semua adegan. Lengkap dengan SFX, sudut kamera, dan subtitle, lalu digabung otomatis.</p>
+        </header>
+
+        <div class="two-col">
+          <div>
+            <div class="card">
+              <h3 class="card-title"><span class="step">1</span> Gaya &amp; jenis video</h3>
+              <div class="grid-2">
+                <label class="field"><span>Gaya visual</span><select id="stStyle"></select></label>
+                <label class="field"><span>Jenis</span>
+                  <select id="stKind">
+                    <option value="anim">🎞️ Animasi / cerita</option>
+                    <option value="ugc-product">🛍️ UGC dengan produk</option>
+                    <option value="ugc-talk">🗣️ UGC tanpa produk</option>
+                  </select>
+                </label>
+              </div>
+              <button class="btn ghost" id="stOpenGallery">🎨 Lihat galeri gaya</button>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title"><span class="step">2</span> Konsistensi</h3>
+              <p class="hint">Gambar referensi dipakai sebagai frame awal setiap adegan, jadi wajah, baju, dan produknya tetap sama.</p>
+              <label class="field"><span>Karakter / kreator</span>
+                <input id="stCharDesc" placeholder="wanita Indonesia 20-an, hijab biru muda, kaos putih" />
+              </label>
+              <div class="ref-row">
+                <div class="ref-img" id="stCharImg"><span>👤</span></div>
+                <div class="ref-actions">
+                  <button class="btn" id="stCharGen">✨ Buat gambar karakter</button>
+                  <label class="btn file-btn">📁 Upload foto<input type="file" id="stCharFile" accept="image/*" /></label>
+                </div>
+              </div>
+              <div id="stProdBox">
+                <label class="field"><span>Produk</span>
+                  <input id="stProdDesc" placeholder="botol serum kaca 30ml, tutup emas, label putih" />
+                </label>
+                <div class="ref-row">
+                  <div class="ref-img" id="stProdImg"><span>📦</span></div>
+                  <div class="ref-actions">
+                    <label class="btn file-btn">📁 Upload foto produk<input type="file" id="stProdFile" accept="image/*" /></label>
+                    <small class="hint">Pakai foto produk asli dengan latar polos.</small>
+                  </div>
+                </div>
+              </div>
+              <div class="kit-row">
+                <select id="stKits"><option value="">📚 Kit tersimpan...</option></select>
+                <button class="btn" id="stKitSave">💾 Simpan kit</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <h3 class="card-title"><span class="step">3</span> Naskah (1 baris = 1 adegan)</h3>
+              <div class="kit-row">
+                <input id="stTopic" placeholder="Topik, misalnya: kenapa kopi bikin melek" />
+                <button class="btn" id="stScriptGen">📝 Buat naskah</button>
+              </div>
+              <textarea id="stScript" rows="7" placeholder="Adegan 1: kalimat narasi atau dialog&#10;Adegan 2: ...&#10;Adegan 3: ..."></textarea>
+              <small class="hint" id="stSceneCount">0 adegan</small>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title"><span class="step">4</span> Kamera, suara &amp; subtitle</h3>
+              <div class="grid-2">
+                <label class="field"><span>Sudut kamera / POV</span><select id="stCam"></select></label>
+                <label class="field"><span>Rasio</span>
+                  <select id="stRatio"><option value="9:16">9:16 · TikTok / Reels</option><option value="16:9">16:9 · YouTube</option><option value="1:1">1:1 · Feed</option></select>
+                </label>
+                <label class="field"><span>Gaya subtitle</span><select id="stSub"></select></label>
+                <label class="field"><span>Durasi per adegan</span>
+                  <select id="stDur"><option value="5">5 detik</option><option value="10">10 detik</option></select>
+                </label>
+              </div>
+              <label class="check"><input type="checkbox" id="stSfx" checked /> <span>Tambahkan SFX otomatis yang sesuai adegan</span></label>
+              <label class="field"><span>Arah suara (SFX)</span><input id="stSfxPrompt" /></label>
+              <div class="sub-preview" id="stSubPreview">CONTOH SUBTITLE</div>
+            </div>
+
+            <div class="card">
+              <button class="btn primary big" id="stGo">🎬 Produksi semua adegan</button>
+              <ol class="st-log" id="stLog"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STYLE GALLERY -->
+      <section id="styles" class="panel" hidden>
+        <header class="panel-head">
+          <span class="eyebrow">Galeri gaya</span>
+          <h1><span id="styleCount">0</span> gaya video. Pilih satu.</h1>
+          <p>Ketuk gayanya untuk melihat prompt, mengisi topikmu, lalu generate. Cuplikan yang kamu buat jadi sampul gayanya.</p>
+        </header>
+        <div class="style-toolbar">
+          <div class="chips" id="styleCats"></div>
+          <input id="styleSearch" class="search" placeholder="🔍 Cari gaya, misalnya horor, 3D, produk" />
+        </div>
+        <p class="hint" id="styleCatDesc"></p>
+        <div id="styleGrid" class="style-grid"></div>
+        <p class="hint" id="styleEmpty" hidden>Belum ada gaya yang cocok. Coba kata lain, misalnya "3D", "horor", atau "produk".</p>
+      </section>
+
+      <!-- TEMPLATES -->
+      <section id="templates" class="panel" hidden>
+        <header class="panel-head">
+          <span class="eyebrow">Sekali klik</span>
+          <h1>Template video</h1>
+          <p>Pengaturan yang sudah disiapkan. Tekan Generate untuk langsung membuat video, atau Atur dulu untuk mengubahnya sebelum dibuat.</p>
+        </header>
+        <div class="chips">
+          <button class="chip active" data-filter="all">Semua</button>
+          <button class="chip" data-filter="anim">Animasi</button>
+          <button class="chip" data-filter="ugc">UGC</button>
+          <button class="chip" data-filter="custom">Milikku</button>
+        </div>
+        <div id="tplList" class="tpl-grid"></div>
+      </section>
+
+      <!-- ANIMASI -->
+      <section id="anim" class="panel">
+        <header class="panel-head">
+          <span class="eyebrow">Teks ke video</span>
+          <h1>Buat video animasi</h1>
+          <p>Tulis adegannya, pilih gaya, dan biarkan AI menganimasikannya.</p>
+        </header>
+
+        <div class="card">
+          <label class="field">
+            <span>Ceritakan adegannya</span>
+            <textarea id="animPrompt" rows="4" placeholder="Kucing kecil astronot melayang di luar angkasa, melambai ke bumi, kamera perlahan mendekat"></textarea>
+          </label>
+
+          <div class="grid-3">
+            <label class="field">
+              <span>Gaya</span>
+              <select id="animStyle">
+                <option value="anime">🌸 Anime 2D</option>
+                <option value="pixar">🧸 3D kartun</option>
+                <option value="clay">🏺 Claymation</option>
+                <option value="motion">🔷 Motion graphics</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Rasio</span>
+              <select id="animRatio">
+                <option value="9:16">9:16 · TikTok / Reels</option>
+                <option value="16:9">16:9 · YouTube</option>
+                <option value="1:1">1:1 · Feed</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Durasi</span>
+              <select id="animDur">
+                <option value="5">5 detik</option>
+                <option value="10">10 detik</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="animGo" class="btn primary">✨ Buat Animasi</button>
+            <button id="animSave" class="btn">💾 Simpan sebagai template</button>
+            <p class="status" id="animStatus"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- UGC -->
+      <section id="ugc" class="panel" hidden>
+        <header class="panel-head">
+          <span class="eyebrow">Konten kreator AI</span>
+          <h1>Buat video UGC</h1>
+          <p>Naskah iklan otomatis dan video gaya kreator TikTok, dari teks atau foto produk.</p>
+        </header>
+
+        <div class="two-col">
+          <div class="card">
+            <h3 class="card-title"><span class="step">1</span> Produk</h3>
+            <div class="grid-2">
+              <label class="field"><span>Nama produk</span><input id="ugcProduct" placeholder="Serum Vitamin C Glow" /></label>
+              <label class="field"><span>Target audiens</span><input id="ugcAudience" placeholder="wanita 20-30 tahun, kulit kusam" /></label>
+              <label class="field"><span>Manfaat utama</span><input id="ugcBenefit" placeholder="wajah cerah dalam 7 hari" /></label>
+              <label class="field">
+                <span>Nada</span>
+                <select id="ugcTone">
+                  <option value="excited">🔥 Semangat</option>
+                  <option value="honest">💬 Review jujur</option>
+                  <option value="funny">😂 Lucu</option>
+                </select>
+              </label>
+              <label class="field"><span>Kreator</span><input id="ugcPersona" value="young Indonesian woman in her 20s" /></label>
+              <label class="field"><span>Lokasi</span><input id="ugcSetting" value="a cozy bedroom with soft daylight" /></label>
+            </div>
+
+            <label class="dropzone small">
+              <input type="file" id="ugcImage" accept="image/*" />
+              <span class="dz-ico">🖼️</span>
+              <span><strong>Foto produk</strong> (opsional)<br /><small>Klik untuk pilih gambar, video dibuat dari foto ini</small></span>
+            </label>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title"><span class="step">2</span> Naskah</h3>
+            <button id="ugcScriptBtn" class="btn ghost">📝 Buat Naskah Otomatis</button>
+            <label class="field">
+              <span>Naskah (bisa diedit, untuk voice over atau caption)</span>
+              <textarea id="ugcScript" rows="10" placeholder="Klik Buat Naskah Otomatis, atau tulis sendiri di sini"></textarea>
+            </label>
+            <div class="actions">
+              <button id="ugcGo" class="btn primary">🎥 Buat Video UGC</button>
+              <button id="ugcSave" class="btn">💾 Simpan template</button>
+              <p class="status" id="ugcStatus"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDITOR -->
+      <section id="edit" class="panel" hidden>
+        <header class="panel-head">
+          <span class="eyebrow">Langsung di browser</span>
+          <h1>Editor klip</h1>
+          <p>Potong, urutkan, ubah format, tambah musik, lalu export MP4. Video kamu tidak diunggah ke mana pun.</p>
+        </header>
+
+        <label class="dropzone">
+          <input type="file" id="clipInput" accept="video/*" multiple />
+          <span class="dz-ico">🎞️</span>
+          <span><strong>Tambah klip video</strong><br /><small>Klik untuk pilih satu atau beberapa video (MP4, MOV, WebM)</small></span>
+        </label>
+
+        <div id="clipList" class="clip-list"></div>
+
+        <div class="card">
+          <h3 class="card-title">Export</h3>
+          <div class="grid-3">
+            <label class="field">
+              <span>Format akhir</span>
+              <select id="ratio">
+                <option value="9:16">9:16 · TikTok / Reels</option>
+                <option value="16:9">16:9 · YouTube</option>
+                <option value="1:1">1:1 · Feed</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Musik latar (opsional)</span>
+              <input type="file" id="music" accept="audio/*" />
+            </label>
+            <label class="field">
+              <span>Gaya subtitle</span>
+              <select id="subStyle"></select>
+            </label>
+            <label class="field">
+              <span>Volume musik</span>
+              <input type="range" id="musicVol" min="0" max="1" step="0.05" value="0.3" />
+            </label>
+          </div>
+          <div class="actions">
+            <button id="renderBtn" class="btn primary">⚙️ Gabungkan &amp; Export</button>
+            <p class="status" id="editStatus"></p>
+          </div>
+          <progress id="renderProg" value="0" max="1" hidden></progress>
+          <div id="finalOut"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="settings" class="panel" hidden>
+        <header class="panel-head">
+          <span class="eyebrow">Akun</span>
+          <h1>Pengaturan</h1>
+          <p>Hubungkan fal.ai untuk membuat video AI.</p>
+        </header>
+        <div class="card narrow">
+          <label class="field">
+            <span>FAL API key</span>
+            <input id="falKey" type="password" placeholder="xxxx:yyyy" />
+            <small class="hint">Ambil di fal.ai, menu Dashboard lalu Keys.</small>
+          </label>
+          <label class="field"><span>Model teks ke video</span><input id="modelT2V" value="fal-ai/kling-video/v3/standard/text-to-video" /></label>
+          <label class="field"><span>Model gambar ke video (untuk konsistensi)</span><input id="modelI2V" value="fal-ai/kling-video/v3/standard/image-to-video" /></label>
+          <label class="field"><span>Model gambar karakter</span><input id="modelImg" value="fal-ai/flux/schnell" /></label>
+          <label class="field"><span>Model SFX (video ke audio)</span><input id="modelSfx" value="fal-ai/mmaudio-v2" /></label>
+          <small class="hint">Nama model bisa diganti kapan saja sesuai katalog fal.ai. Kalau memakai model video yang sudah menghasilkan suara sendiri, matikan SFX otomatis di Studio.</small>
+          <div class="notice">🔒 Key hanya disimpan di browser ini. Untuk dipakai publik, panggil API lewat server sendiri supaya key tidak bocor.</div>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="gallery">
+        <div class="gallery-head">
+          <h2>Hasil kamu</h2>
+          <small>Video yang dibuat muncul di sini</small>
+        </div>
+        <div id="results" class="grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- STYLE MODAL -->
+  <div id="styleModal" class="modal" hidden>
+    <div class="modal-box">
+      <button class="modal-close" id="smClose" aria-label="Tutup">✕</button>
+      <div class="sm-preview" id="smPreview"></div>
+      <div class="sm-body">
+        <span class="tpl-badge" id="smCat"></span>
+        <h2 id="smName"></h2>
+        <p class="hint" id="smDesc"></p>
+        <label class="field"><span>Topik atau cerita kamu</span>
+          <input id="smTopic" placeholder="Contoh: kenapa Jakarta sering banjir" />
+        </label>
+        <label class="field"><span>Prompt (otomatis, bisa diedit)</span>
+          <textarea id="smPrompt" rows="5"></textarea>
+        </label>
+        <div class="grid-2">
+          <label class="field"><span>Rasio</span>
+            <select id="smRatio"><option value="9:16">9:16 · TikTok / Reels</option><option value="16:9">16:9 · YouTube</option><option value="1:1">1:1 · Feed</option></select>
+          </label>
+          <label class="field"><span>Durasi</span>
+            <select id="smDur"><option value="5">5 detik</option><option value="10">10 detik</option></select>
+          </label>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="smGo">⚡ Generate cuplikan</button>
+          <button class="btn" id="smStudio">🎬 Pakai di Studio</button>
+          <button class="btn" id="smCopy">📋 Salin prompt</button>
+          <button class="btn" id="smSave">💾 Jadikan template</button>
+        </div>
+        <p class="status" id="smStatus"></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
